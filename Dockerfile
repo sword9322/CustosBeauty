@@ -9,7 +9,8 @@ WORKDIR /app
 COPY package.json package-lock.json ./
 COPY client/package.json client/package-lock.json ./client/
 
-RUN npm ci && npm --prefix client ci
+# Use npm install for client: lockfile can drift on optional/native deps across platforms
+RUN npm ci && npm --prefix client install --no-audit --no-fund
 
 COPY . .
 
