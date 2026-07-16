@@ -1,0 +1,11 @@
+node_modules
+client/node_modules
+client/dist
+data
+.venv
+.git
+.env
+*.log
+.DS_Store
+docs_PROMPT.md
+**/.vite
